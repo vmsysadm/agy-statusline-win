@@ -101,12 +101,16 @@ pub(crate) fn format_human(num: u64) -> String {
     }
 }
 
-/// Format seconds into a compact duration string (e.g. "1h5m", "3m", "45s").
+/// Format seconds into a compact duration string (e.g. "2d5h", "1h5m", "3m", "45s").
 pub(crate) fn format_seconds(s: u64) -> String {
     if s == 0 {
         return "0s".to_string();
     }
-    if s >= 3600 {
+    if s >= 86400 {
+        let d = s / 86400;
+        let h = (s % 86400) / 3600;
+        format!("{}d{}h", d, h)
+    } else if s >= 3600 {
         let h = s / 3600;
         let m = (s % 3600) / 60;
         format!("{}h{}m", h, m)
@@ -161,6 +165,9 @@ mod tests {
         assert_eq!(format_seconds(45), "45s");
         assert_eq!(format_seconds(120), "2m");
         assert_eq!(format_seconds(3660), "1h1m");
+        assert_eq!(format_seconds(86400), "1d0h");
+        assert_eq!(format_seconds(90000), "1d1h");
+        assert_eq!(format_seconds(427080), "4d22h");
     }
 
     #[test]
