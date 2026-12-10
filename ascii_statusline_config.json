@@ -47,7 +47,8 @@
         "token": "TOK:",
         "artifact": "ART:",
         "subagent": "SUB:",
-        "background_task": "TASK:"
+        "background_task": "TASK:",
+        "cost": ""
       },
       "sandbox": {
         "net": "",
@@ -80,7 +81,8 @@
         "token": "TOK:",
         "artifact": "ART:",
         "subagent": "SUB:",
-        "background_task": "TASK:"
+        "background_task": "TASK:",
+        "cost": ""
       },
       "sandbox": {
         "net": "",

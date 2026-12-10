@@ -68,6 +68,18 @@ pub(crate) struct WorkspaceInfo {
 }
 
 #[derive(Deserialize, Debug, Default)]
+#[allow(dead_code)]
+#[serde(rename_all = "camelCase")]
+pub(crate) struct Cost {
+    #[serde(default, alias = "total_usd", alias = "total_cost_usd")]
+    pub(crate) total_usd: Option<f64>,
+    #[serde(default, alias = "subagent_usd")]
+    pub(crate) subagent_usd: Option<f64>,
+    #[serde(default)]
+    pub(crate) estimated: Option<bool>,
+}
+
+#[derive(Deserialize, Debug, Default)]
 #[serde(rename_all = "camelCase")]
 pub(crate) struct InputData {
     #[serde(default, alias = "agent_state")]
@@ -102,6 +114,8 @@ pub(crate) struct InputData {
     pub(crate) quota: Option<HashMap<String, QuotaEntry>>,
     #[serde(default, alias = "use_ascii")]
     pub(crate) use_ascii: Option<bool>,
+    #[serde(default)]
+    pub(crate) cost: Option<Cost>,
 }
 
 #[derive(Clone, Debug)]

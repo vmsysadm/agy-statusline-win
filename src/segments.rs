@@ -307,6 +307,9 @@ pub(crate) struct Segments {
     pub(crate) quota_narrow: String,
     // Cycle
     pub(crate) cycle_seg: String,
+    // Cost
+    pub(crate) cost_seg: String,
+
     // YOLO
     pub(crate) yolo_seg: String,
 }
@@ -528,6 +531,20 @@ impl Segments {
             _ => String::new(),
         };
 
+        // Cost
+        let cost_seg = match &data.cost {
+            Some(cost) => {
+                let usd = cost.total_usd.unwrap_or(0.0);
+                let body = format!("{}${:.2}{}", t.num_color, usd, t.reset);
+                if t.icon_cost.is_empty() {
+                    body
+                } else {
+                    format!("{}{}{} {}", t.fg_green, t.icon_cost, t.reset, body)
+                }
+            }
+            None => String::new(),
+        };
+
         // YOLO — the caller already folded together the recursive JSON scan, the parent
         // process check and the config flag.
         let yolo_seg = if yolo_from_json {
@@ -549,6 +566,7 @@ impl Segments {
             art_narrow, sub_narrow, bg_narrow,
             quota_wide, quota_med, quota_narrow,
             cycle_seg,
+            cost_seg,
             yolo_seg,
         }
     }
@@ -710,5 +728,28 @@ mod tests {
         };
         let segs_idle = Segments::new(&data_idle, &theme_ascii, &fake_home().to_string_lossy(), false);
         assert!(segs_idle.state_seg.contains("READY"));
+    }
+
+    #[test]
+    fn test_cost_segment() {
+        let data_agy: InputData = serde_json::from_str(
+            r#"{"cost":{"total_usd":0.4213,"subagent_usd":0,"estimated":false}}"#,
+        )
+        .unwrap();
+        let cfg = crate::config::Config::default();
+        let theme = Theme::new(&data_agy, &cfg);
+        let segs_agy = Segments::new(&data_agy, &theme, &fake_home().to_string_lossy(), false);
+        assert!(segs_agy.cost_seg.contains("$0.42"), "{}", segs_agy.cost_seg);
+
+        let data_cc: InputData = serde_json::from_str(
+            r#"{"cost":{"total_cost_usd":1.234}}"#,
+        )
+        .unwrap();
+        let segs_cc = Segments::new(&data_cc, &theme, &fake_home().to_string_lossy(), false);
+        assert!(segs_cc.cost_seg.contains("$1.23"), "{}", segs_cc.cost_seg);
+
+        let data_empty = InputData::default();
+        let segs_empty = Segments::new(&data_empty, &theme, &fake_home().to_string_lossy(), false);
+        assert!(segs_empty.cost_seg.is_empty());
     }
 }

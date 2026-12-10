@@ -52,6 +52,7 @@ pub(crate) struct Theme {
     pub(crate) icon_art: String,
     pub(crate) icon_sub: String,
     pub(crate) icon_bg: String,
+    pub(crate) icon_cost: String,
 
     // Icons — sandbox
     pub(crate) icon_sb_net: String,
@@ -160,6 +161,7 @@ impl Theme {
         let icon_art = get_icon_str(&cfg_icons, &cfg.icons, cat_comp, "artifact", if use_ascii { "ART:" } else if use_nerd_fonts { "\u{f0f6}" } else { "📄" });
         let icon_sub = get_icon_str(&cfg_icons, &cfg.icons, cat_comp, "subagent", if use_ascii { "SUB:" } else if use_nerd_fonts { "\u{f167a}" } else { "🤖" });
         let icon_bg = get_icon_str(&cfg_icons, &cfg.icons, cat_comp, "background_task", if use_ascii { "TASK:" } else if use_nerd_fonts { "\u{f0ae}" } else { "📋" });
+        let icon_cost = get_icon_str(&cfg_icons, &cfg.icons, cat_comp, "cost", "");
 
         let icon_sb_net = get_icon_str(&cfg_icons, &cfg.icons, cat_sb, "net", if use_ascii { "" } else if use_nerd_fonts { "\u{f0499}" } else { "📦" });
         let icon_sb_nonet = get_icon_str(&cfg_icons, &cfg.icons, cat_sb, "no_net", if use_ascii { "[LOCKED]" } else if use_nerd_fonts { "\u{f0d34}" } else { "📦🔒" });
@@ -179,7 +181,7 @@ impl Theme {
             use_ascii, use_nerd_fonts,
             icon_ready, icon_waiting, icon_thinking, icon_working, icon_tool, icon_unknown,
             icon_folder, icon_model, icon_branch, icon_conv, icon_ctx, icon_tok,
-            icon_art, icon_sub, icon_bg,
+            icon_art, icon_sub, icon_bg, icon_cost,
             icon_sb_net, icon_sb_nonet, icon_sb_off,
             icon_cycle_accept, icon_cycle_plan,
             icon_yolo,

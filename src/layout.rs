@@ -46,7 +46,7 @@ pub(crate) fn render_statusline(
     let dot = &t.dot;
 
     let line1_wide = join_non_empty(&[&s.yolo_seg, &s.state_seg, &s.cycle_seg, &s.m_wide, &s.ctx_bar_wide, &s.dir_wide, &s.v_wide, &s.conv_wide, &s.tok_details_wide], dot);
-    let line2_wide = join_non_empty(&[&s.art_wide, &s.sub_wide, &s.bg_wide, &s.sb_wide, &s.quota_wide], dot);
+    let line2_wide = join_non_empty(&[&s.cost_seg, &s.art_wide, &s.sub_wide, &s.bg_wide, &s.sb_wide, &s.quota_wide], dot);
 
     let cols = data.terminal_width.unwrap_or(80);
     let target_cols = cols.saturating_sub(2);
@@ -66,32 +66,32 @@ pub(crate) fn render_statusline(
             let (p1, r1_right, ctx_seg) = match idx {
                 0 => (
                     join_non_empty(&[&s.yolo_seg, &s.state_seg, &s.cycle_seg, &s.m_wide], dot),
-                    join_non_empty(&[&s.art_wide, &s.sub_wide, &s.bg_wide, &s.sb_wide], dot),
+                    join_non_empty(&[&s.cost_seg, &s.art_wide, &s.sub_wide, &s.bg_wide, &s.sb_wide], dot),
                     s.ctx_bar_wide.as_str(),
                 ),
                 1 => (
                     join_non_empty(&[&s.yolo_seg, &s.state_seg, &s.cycle_seg, &s.m_wide], dot),
-                    join_non_empty(&[&s.art_wide, &s.sub_wide, &s.bg_wide, &s.sb_wide], dot),
+                    join_non_empty(&[&s.cost_seg, &s.art_wide, &s.sub_wide, &s.bg_wide, &s.sb_wide], dot),
                     s.ctx_bar_med.as_str(),
                 ),
                 2 => (
                     join_non_empty(&[&s.yolo_seg, &s.state_seg, &s.cycle_seg, &s.m_med], dot),
-                    join_non_empty(&[&s.art_wide, &s.sub_wide, &s.bg_wide, &s.sb_med], dot),
+                    join_non_empty(&[&s.cost_seg, &s.art_wide, &s.sub_wide, &s.bg_wide, &s.sb_med], dot),
                     s.ctx_bar_med.as_str(),
                 ),
                 3 => (
                     join_non_empty(&[&s.yolo_seg, &s.state_seg, &s.cycle_seg, &s.m_med], dot),
-                    join_non_empty(&[&s.art_narrow, &s.sub_narrow, &s.bg_narrow, &s.sb_narrow], "  "),
+                    join_non_empty(&[&s.cost_seg, &s.art_narrow, &s.sub_narrow, &s.bg_narrow, &s.sb_narrow], "  "),
                     s.ctx_bar_narrow.as_str(),
                 ),
                 4 => (
                     join_non_empty(&[&s.yolo_seg, &s.state_seg, &s.cycle_seg, &s.m_narrow], dot),
-                    join_non_empty(&[&s.art_narrow, &s.sub_narrow, &s.bg_narrow], "  "),
+                    join_non_empty(&[&s.cost_seg, &s.art_narrow, &s.sub_narrow, &s.bg_narrow], "  "),
                     s.ctx_bar_narrow.as_str(),
                 ),
                 5 => (
                     join_non_empty(&[&s.yolo_seg, &s.state_seg, &s.cycle_seg, &s.m_narrow], dot),
-                    String::new(),
+                    s.cost_seg.clone(),
                     "",
                 ),
                 _ => (
@@ -238,6 +238,11 @@ mod tests {
             "artifact_count": 3,
             "task_count": 1,
             "subagents": 2,
+            "cost": {
+                "total_usd": 1.23,
+                "subagent_usd": 0.0,
+                "estimated": false
+            },
             "model": {
                 "id": "gemini-1.5-pro",
                 "effort": "high"
